@@ -5,46 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>People Coverage</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Look and feel adapted from little-helpers/style (CGI style):
+     calm light canvas, white cards with hairline borders, one violet accent,
+     red only for problems, CGI red only for the brand mark. */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --indigo: #6366f1; --indigo-dark: #4f46e5; --indigo-light: #e0e7ff;
-    --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
-    --gray-400: #9ca3af; --gray-500: #6b7280; --gray-700: #374151; --gray-900: #111827;
-    --green: #16a34a; --green-bg: #dcfce7;
-    --yellow: #ca8a04; --yellow-bg: #fef9c3;
-    --orange: #ea580c; --orange-bg: #ffedd5;
-    --red: #dc2626; --red-bg: #fee2e2;
-    --radius: 10px; --radius-sm: 6px; --radius-pill: 999px;
-    --shadow: 0 1px 4px rgba(0,0,0,.10); --shadow-md: 0 4px 16px rgba(0,0,0,.14);
+    color-scheme: light;
+    /* CGI style tokens */
+    --bg: #f6f6f8; --surface: #ffffff; --surface-sunk: #fafafb;
+    --border: #e6e6eb; --border-strong: #d4d4dc;
+    --text: #1f1f29; --text-muted: #6b6b78; --text-faint: #9a9aa6;
+    --accent: #5b3fc4; --accent-hover: #4c32ad; --accent-soft: #efebfb; --accent-ring: rgba(91,63,196,.18);
+    --danger: #d63b3b; --danger-soft: #fdecec;
+    --warn: #b7791f; --warn-soft: #fdf5e6;
+    --ok: #2f855a; --ok-soft: #e9f6ef;
+    --brand: #e31937;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Older names used across the app, mapped onto the tokens above */
+    --indigo: var(--accent); --indigo-dark: var(--accent-hover); --indigo-light: var(--accent-soft);
+    --gray-50: var(--bg); --gray-100: var(--surface-sunk); --gray-200: var(--border);
+    --gray-400: var(--text-faint); --gray-500: var(--text-muted); --gray-600: var(--text-muted);
+    --gray-700: var(--text); --gray-900: var(--text);
+    --green: var(--ok); --green-bg: var(--ok-soft);
+    --yellow: var(--warn); --yellow-bg: var(--warn-soft);
+    --orange: #c05621; --orange-bg: #fdf0e7;
+    --red: var(--danger); --red-bg: var(--danger-soft);
+    --radius: 8px; --radius-sm: 6px; --radius-pill: 999px;
+    --shadow: none; --shadow-md: 0 6px 24px rgba(20,20,40,.10), 0 1px 3px rgba(20,20,40,.06);
   }
 
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-         background: var(--gray-50); color: var(--gray-900); height: 100vh; overflow: hidden; }
+  body { font-family: var(--font); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+         background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
 
   /* Layout */
   #app { display: flex; flex-direction: column; height: 100vh; }
-  .topbar { background: #fff; border-bottom: 1px solid var(--gray-200);
-            padding: 0 24px; height: 56px; display: flex; align-items: center;
-            gap: 16px; position: sticky; top: 0; z-index: 100; }
-  .topbar-title { font-weight: 800; font-size: 18px; color: var(--indigo); flex: 1; }
-  .topbar-title span { color: var(--gray-500); font-weight: 400; font-size: 14px; margin-left: 8px; }
-  .tab-switcher { display: flex; background: var(--gray-100); border-radius: var(--radius-sm);
-                  padding: 3px; gap: 2px; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border);
+            padding: 12px 20px; display: flex; align-items: center; flex-wrap: wrap;
+            gap: 12px 16px; position: sticky; top: 0; z-index: 100; }
+  .brand-mark { font-weight: 800; font-size: 20px; letter-spacing: -.5px; color: var(--brand); }
+  .topbar-title { font-weight: 700; font-size: 16px; color: var(--text); flex: 1; white-space: nowrap; }
+  .topbar-title span { color: var(--text-muted); font-weight: 400; font-size: 16px; margin-left: 10px; }
+  .topbar-sep { width: 1px; align-self: stretch; background: var(--border); }
+  .tab-switcher { display: flex; background: var(--surface-sunk); border: 1px solid var(--border);
+                  border-radius: var(--radius-sm); padding: 3px; gap: 2px; }
   .tab-btn { background: none; border: none; padding: 5px 14px; border-radius: 4px;
-             font-size: 13px; font-weight: 600; color: var(--gray-500); cursor: pointer;
+             font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer;
              transition: all .15s; }
-  .tab-btn.active { background: #fff; color: var(--gray-900);
-                    box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-  .chart-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius);
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
+  .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
                 padding: 20px 24px; }
   .chart-title { font-size: 13px; font-weight: 700; color: var(--gray-500);
                  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 14px; }
   .range-btns { display: flex; gap: 6px; }
-  .range-btn { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+  .range-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
                padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--gray-500); cursor: pointer; }
-  .range-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo-dark); }
+  .range-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .theme-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .theme-bar-label { font-size: 12px; color: var(--gray-700); width: 100px; flex-shrink: 0;
                      text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -53,26 +74,27 @@
   .theme-bar-count { font-size: 11px; color: var(--gray-400); width: 24px; flex-shrink: 0; }
   .main { display: flex; flex: 1; min-height: 0; }
 
-  /* Sidebar */
-  .sidebar { width: 240px; flex-shrink: 0; background: #fff;
-             border-right: 1px solid var(--gray-200); padding: 16px 12px;
-             display: flex; flex-direction: column; gap: 20px;
-             overflow-y: auto; }
-  .sidebar-section-title { font-size: 11px; font-weight: 700; letter-spacing: .06em;
-                           color: var(--gray-400); text-transform: uppercase; margin-bottom: 6px; }
-
   /* Content */
-  .content { flex: 1; padding: 24px; overflow-y: auto; min-height: 0; }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
+  .content { flex: 1; padding: 24px 32px 48px; overflow-y: auto; min-height: 0; }
+  .content-inner { max-width: 1280px; margin: 0 auto; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
+  .filter-group { display: flex; align-items: center; gap: 8px; }
+  .filter-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .select { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 10px;
+            font: inherit; font-size: 13px; color: var(--text); background: var(--surface); outline: none; max-width: 260px; }
+  .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+  .theme-filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 20px; }
+  .theme-filter-row:empty { display: none; }
+  .legend-line { display: flex; flex-wrap: wrap; gap: 14px; color: var(--text-faint); font-size: 12.5px; margin: -8px 0 24px; }
 
   /* Cards grid */
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 
   /* Person card */
-  .card { border-radius: var(--radius); padding: 14px 16px; display: flex;
-          flex-direction: column; gap: 8px; box-shadow: var(--shadow);
-          transition: box-shadow .15s; cursor: default; border-left: 4px solid transparent; }
-  .card:hover { box-shadow: var(--shadow-md); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+          padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+          transition: border-color .15s, box-shadow .15s; cursor: default; border-left: 3px solid transparent; }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
   .card-header { display: flex; align-items: flex-start; gap: 10px; }
   .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex;
             align-items: center; justify-content: center; color: #fff;
@@ -86,13 +108,13 @@
   .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
            border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; }
   .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .theme-tag { background: var(--indigo-light); color: #3730a3;
+  .theme-tag { background: var(--accent-soft); color: var(--accent);
                border-radius: var(--radius-pill); padding: 2px 8px; font-size: 11px; font-weight: 500; }
-  .conv-theme-tag { background: #dbeafe; color: #1e40af;
+  .conv-theme-tag { background: var(--accent-soft); color: var(--accent);
                     border-radius: var(--radius-pill); padding: 1px 6px; font-size: 10px; }
   .conv-type-tag { border-radius: var(--radius-pill); padding: 1px 6px; font-size: 10px; font-weight: 600; }
-  .conv-type-one { background: #ede9fe; color: #6d28d9; }
-  .conv-type-group { background: #d1fae5; color: #065f46; }
+  .conv-type-one { background: var(--accent-soft); color: var(--accent); }
+  .conv-type-group { background: var(--surface-sunk); color: var(--text-muted); border: 1px solid var(--border); }
   .conv-type-opt { display: inline-flex; align-items: center; cursor: pointer;
                    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
                    padding: 7px 14px; font-size: 13px; font-weight: 500;
@@ -110,7 +132,7 @@
                  padding: 0; font-family: inherit; }
   .conv-toggle:hover { color: var(--gray-700); }
   .conv-list { display: flex; flex-direction: column; gap: 5px; }
-  .conv-item { background: rgba(255,255,255,.75); border-radius: 6px;
+  .conv-item { background: var(--surface-sunk); border: 1px solid var(--border); border-radius: 6px;
                padding: 6px 10px; font-size: 12px; }
   .conv-item-header { display: flex; justify-content: space-between; align-items: center;
                       margin-bottom: 2px; }
@@ -121,18 +143,22 @@
   button { cursor: pointer; font-family: inherit; }
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
          border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
-         border: none; transition: opacity .1s; }
+         border: 1px solid transparent; transition: background .15s, border-color .15s; white-space: nowrap; }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn-primary { background: var(--indigo); color: #fff; }
   .btn-primary:hover { background: var(--indigo-dark); }
-  .btn-secondary { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200); }
-  .btn-secondary:hover { background: var(--gray-200); }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--border-strong); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
   .btn-danger { background: var(--red); color: #fff; }
-  .btn-sm { padding: 4px 8px; font-size: 12px; }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn svg { width: 15px; height: 15px; flex: none; }
   .icon-btn { background: none; border: none; padding: 4px; border-radius: 4px;
               color: var(--gray-400); display: flex; align-items: center; transition: background .1s; }
-  .icon-btn:hover { background: var(--gray-100); color: var(--gray-700); }
-  .icon-btn.danger:hover { background: #fee2e2; color: var(--red); }
+  .icon-btn:hover { background: var(--bg); color: var(--text); }
+  .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+  .icon-btn.boxed { width: 34px; height: 34px; justify-content: center; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); }
+  .icon-btn.boxed:hover { border-color: var(--border-strong); }
 
   /* Sidebar items */
   .org-row { display: flex; align-items: center; border-radius: var(--radius-sm);
@@ -154,16 +180,16 @@
 
   /* Legend */
   .legend { display: flex; flex-wrap: wrap; gap: 8px; }
-  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--gray-500); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-faint); }
   .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
 
   /* Modal */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(20,20,40,.40);
                     display: flex; align-items: center; justify-content: center;
                     z-index: 200; padding: 16px; }
-  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 480px;
+  .modal { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); width: 100%; max-width: 480px;
            max-height: 90vh; display: flex; flex-direction: column;
-           box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+           box-shadow: 0 20px 60px rgba(20,20,40,.22); }
   .modal-header { display: flex; align-items: center; justify-content: space-between;
                   padding: 16px 20px; border-bottom: 1px solid var(--gray-200); }
   .modal-title { font-size: 17px; font-weight: 700; }
@@ -178,28 +204,28 @@
     border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
     padding: 8px 10px; font-size: 14px; color: var(--gray-900); outline: none;
     font-family: inherit; transition: border-color .15s; width: 100%; }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--indigo); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
   .field textarea { resize: vertical; min-height: 70px; }
   .field-hint { font-size: 11px; color: var(--gray-400); }
 
   /* Theme picker (in modals) */
   .theme-picker { display: flex; flex-wrap: wrap; gap: 6px; }
-  .theme-pill { padding: 3px 10px; border-radius: var(--radius-pill); font-size: 12px;
+  .theme-pill { padding: 3px 10px; border-radius: var(--radius-sm); font-size: 12.5px;
                 font-weight: 500; cursor: pointer; transition: all .1s;
-                border: 1px solid var(--gray-200); background: var(--gray-100); color: var(--gray-700); }
+                border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); }
   .theme-pill.selected { background: var(--indigo); color: #fff; border-color: var(--indigo-dark); }
   .theme-pill.add-new { border-style: dashed; color: var(--gray-400); background: none; }
   .theme-pill.add-new:hover { border-color: var(--indigo); color: var(--indigo); }
 
-  /* Theme filter pills in sidebar (with delete ×) */
+  /* Theme filter pills in the toolbar (with delete ×) */
   .theme-filter-pill { display: inline-flex; align-items: center;
-                       border-radius: var(--radius-pill); font-size: 12px; font-weight: 500;
-                       border: 1px solid var(--gray-200); background: var(--gray-100);
+                       border-radius: var(--radius-sm); font-size: 12px; font-weight: 500;
+                       border: 1px solid var(--border); background: var(--surface);
                        overflow: hidden; transition: border-color .1s; }
-  .theme-filter-pill.selected { background: var(--indigo-light); border-color: var(--indigo); }
-  .theme-filter-pill:hover { border-color: var(--gray-400); }
-  .theme-pill-label { background: none; border: none; cursor: pointer; padding: 3px 6px 3px 10px;
-                      font-size: 12px; font-weight: 500; color: var(--gray-700); font-family: inherit; }
+  .theme-filter-pill.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .theme-filter-pill:hover { border-color: var(--border-strong); }
+  .theme-pill-label { background: none; border: none; cursor: pointer; padding: 4px 6px 4px 10px;
+                      font-size: 12.5px; font-weight: 500; color: var(--text-muted); font-family: inherit; }
   .theme-filter-pill.selected .theme-pill-label { color: var(--indigo-dark); }
   .theme-pill-del { background: none; border: none; cursor: pointer; padding: 3px 7px 3px 2px;
                     font-size: 14px; line-height: 1; color: var(--gray-400); font-family: inherit;
@@ -213,8 +239,8 @@
   .color-swatch.selected { border-color: var(--gray-900); }
 
   /* Coverage section headers */
-  .section-header { font-size: 12px; font-weight: 700; color: var(--gray-400);
-                    letter-spacing: .05em; text-transform: uppercase;
+  .section-header { font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+                    letter-spacing: .06em; text-transform: uppercase;
                     margin-bottom: 8px; margin-top: 4px; display: flex;
                     align-items: center; gap: 6px; }
   .section-count { background: var(--gray-200); color: var(--gray-600);
@@ -222,13 +248,14 @@
                    font-weight: 700; text-transform: none; letter-spacing: 0; }
 
   /* Search */
-  .search-input { border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
-                  padding: 7px 12px; font-size: 13px; outline: none; width: 200px;
-                  font-family: inherit; }
-  .search-input:focus { border-color: var(--indigo); }
+  .search-input { border: 1px solid var(--border); border-radius: var(--radius-sm);
+                  padding: 7px 12px; font-size: 13px; outline: none; width: 240px;
+                  font-family: inherit; color: var(--text); background: var(--surface); }
+  .search-input::placeholder { color: var(--text-faint); }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
 
   /* Empty state */
-  .empty { text-align: center; padding: 60px 20px; color: var(--gray-400); }
+  .empty { text-align: center; padding: 60px 20px; color: var(--text-faint); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .empty-icon { font-size: 48px; margin-bottom: 12px; }
   .empty-title { font-size: 16px; font-weight: 600; color: var(--gray-500); margin-bottom: 6px; }
   .empty-sub { font-size: 13px; }
@@ -238,61 +265,59 @@
   .org-form-inline input { flex: 1; }
 
   /* Summary stats */
-  .stats-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-  .stat-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius);
-               padding: 12px 16px; min-width: 110px; }
-  .stat-num { font-size: 28px; font-weight: 800; line-height: 1; }
-  .stat-label { font-size: 11px; color: var(--gray-400); margin-top: 2px; font-weight: 500; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+               padding: 14px 18px; }
+  .stat-num { font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -.5px; }
+  .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="topbar">
+  <header class="topbar">
+    <span class="brand-mark" aria-label="CGI">CGI</span>
     <div class="topbar-title">People Coverage <span>keep in touch · meet new</span></div>
     <div class="tab-switcher">
       <button class="tab-btn active" id="tab-people">People</button>
       <button class="tab-btn" id="tab-stats">Statistics</button>
     </div>
+    <span class="topbar-sep"></span>
+    <button class="btn btn-secondary btn-sm" id="btn-export" title="Downloads all people and conversations as a JSON file">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Export
+    </button>
+    <label class="btn btn-secondary btn-sm" style="cursor:pointer" title="Replaces all current data with the file you choose (asks first)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import<input type="file" id="import-file" accept=".json" style="display:none">
+    </label>
     <button class="btn btn-secondary btn-sm" id="btn-pseudonym" title="Hide client names for screenshots / demos">👁 Hide clients</button>
     <button class="btn btn-secondary btn-sm" id="btn-add-org">+ Organization</button>
     <button class="btn btn-primary btn-sm" id="btn-add-person">+ Person</button>
-  </div>
+  </header>
   <div class="main" id="main-people">
-    <aside class="sidebar">
-      <div>
-        <div class="sidebar-section-title">Filter by org</div>
-        <div id="org-filter-list"></div>
-      </div>
-      <div>
-        <div class="sidebar-section-title">Coverage</div>
-        <div class="legend" id="legend"></div>
-      </div>
-      <div>
-        <div class="sidebar-section-title">Filter by theme</div>
-        <div id="theme-filter-list" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
-      </div>
-      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--gray-200)">
-        <div class="sidebar-section-title">Data</div>
-        <button class="btn btn-secondary btn-sm" id="btn-export" style="width:100%;margin-bottom:6px">Export JSON</button>
-        <label class="btn btn-secondary btn-sm" style="width:100%;cursor:pointer;justify-content:center">
-          Import JSON<input type="file" id="import-file" accept=".json" style="display:none">
-        </label>
-      </div>
-    </aside>
     <div class="content">
-      <div class="filter-bar">
-        <input class="search-input" id="search" placeholder="Search people…" />
-        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-          <label style="font-size:12px;color:var(--gray-500)">Group by:</label>
-          <select id="group-by" style="border:1px solid var(--gray-200);border-radius:6px;padding:6px 10px;font-size:12px;outline:none;font-family:inherit">
-            <option value="coverage">Coverage status</option>
-            <option value="org">Organization</option>
-            <option value="none">None</option>
-          </select>
+      <div class="content-inner">
+        <div class="filter-bar">
+          <input class="search-input" id="search" placeholder="Search people…" />
+          <div class="filter-group">
+            <label class="filter-label" for="org-filter">Org</label>
+            <select class="select" id="org-filter"></select>
+            <button class="icon-btn boxed" id="btn-edit-org" title="Edit the selected organization" style="display:none">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            </button>
+          </div>
+          <div class="filter-group" style="margin-left:auto">
+            <label class="filter-label" for="group-by">Group by</label>
+            <select class="select" id="group-by">
+              <option value="coverage">Coverage status</option>
+              <option value="org">Organization</option>
+              <option value="none">None</option>
+            </select>
+          </div>
         </div>
+        <div id="theme-filter-list" class="theme-filter-row"></div>
+        <div id="stats-row" class="stats-row"></div>
+        <div id="legend" class="legend-line"></div>
+        <div id="cards-area"></div>
       </div>
-      <div id="stats-row" class="stats-row"></div>
-      <div id="cards-area"></div>
     </div>
   </div>
   <div id="main-stats" style="display:none;flex:1;min-height:0;overflow-y:auto;padding:24px"></div>
@@ -327,13 +352,13 @@ function matchesSearch(p) {
 
 // ─── Storage ────────────────────────────────────────────────────────────────
 const KEY = 'people-coverage-v2';
-const ORG_COLORS = ['#6366f1','#0ea5e9','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16'];
+const ORG_COLORS = ['#5b3fc4','#0ea5e9','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16'];
 const COVERAGE = {
-  recent:  { bg:'#dcfce7', border:'#16a34a', dot:'#16a34a', label:'Recent (≤30d)' },
-  warm:    { bg:'#fef9c3', border:'#ca8a04', dot:'#ca8a04', label:'Warm (31–90d)' },
-  cooling: { bg:'#ffedd5', border:'#ea580c', dot:'#ea580c', label:'Cooling (91–180d)' },
-  cold:    { bg:'#fee2e2', border:'#dc2626', dot:'#dc2626', label:'Cold (180d+)' },
-  never:   { bg:'#f3f4f6', border:'#9ca3af', dot:'#9ca3af', label:'Never contacted' },
+  recent:  { bg:'#ffffff', border:'#2f855a', dot:'#2f855a', label:'Recent (≤30d)' },
+  warm:    { bg:'#ffffff', border:'#b7791f', dot:'#b7791f', label:'Warm (31–90d)' },
+  cooling: { bg:'#ffffff', border:'#c05621', dot:'#c05621', label:'Cooling (91–180d)' },
+  cold:    { bg:'#ffffff', border:'#d63b3b', dot:'#d63b3b', label:'Cold (180d+)' },
+  never:   { bg:'#ffffff', border:'#d4d4dc', dot:'#9a9aa6', label:'Never contacted' },
 };
 
 function load() {
@@ -342,7 +367,7 @@ function load() {
 function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
 function defaultData() {
   return {
-    organizations: [{ id: uid(), name: 'My Consulting Org', type: 'consulting', color: '#6366f1' }],
+    organizations: [{ id: uid(), name: 'My Consulting Org', type: 'consulting', color: '#5b3fc4' }],
     people: [],
     conversations: [],
     themes: ['Strategy','Technical','Delivery','People','Sales','Feedback','Planning','Review'],
@@ -418,52 +443,25 @@ function render() {
 }
 
 function renderSidebar() {
-  // Org filter
-  const orgList = document.getElementById('org-filter-list');
+  // Org filter (toolbar dropdown; replaces the old left-hand list)
   const counts = {};
   state.people.forEach(p => { counts[p.orgId] = (counts[p.orgId]||0)+1; });
-  const pencilSVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
-  orgList.innerHTML = `
-    <button class="org-item ${!ui.orgFilter ? 'active' : ''}" data-org="all">
-      <span class="org-color-dot" style="background:var(--gray-400)"></span>
-      All people
-      <span class="org-count">${state.people.length}</span>
-    </button>
-    ${state.organizations.map(o => `
-      <div class="org-row">
-        <button class="org-item ${ui.orgFilter===o.id ? 'active' : ''}" data-org="${o.id}">
-          <span class="org-color-dot" style="background:${o.color}"></span>
-          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(orgDisplayName(o))}</span>
-          <span class="org-count">${counts[o.id]||0}</span>
-        </button>
-        <button class="org-edit-btn" data-edit-org="${o.id}" title="Edit organization">${pencilSVG}</button>
-      </div>
-    `).join('')}
-  `;
-  orgList.querySelectorAll('[data-org]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      ui.orgFilter = btn.dataset.org === 'all' ? null : btn.dataset.org;
-      render();
-    });
-  });
-  orgList.querySelectorAll('[data-edit-org]').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const org = state.organizations.find(o => o.id === btn.dataset.editOrg);
-      if (org) showOrgModal(org);
-    });
-  });
+  if (ui.orgFilter && !state.organizations.some(o => o.id === ui.orgFilter)) ui.orgFilter = null;
+  const orgSel = document.getElementById('org-filter');
+  orgSel.innerHTML = `<option value="">All people (${state.people.length})</option>`
+    + state.organizations.map(o =>
+        `<option value="${o.id}" ${ui.orgFilter===o.id?'selected':''}>${esc(orgDisplayName(o))} (${counts[o.id]||0})</option>`).join('');
+  orgSel.value = ui.orgFilter || '';
+  document.getElementById('btn-edit-org').style.display = ui.orgFilter ? '' : 'none';
 
-  // Legend
+  // Legend: one quiet line under the numbers
   document.getElementById('legend').innerHTML = Object.entries(COVERAGE).map(([k,v])=>`
-    <div class="legend-item">
-      <span class="legend-dot" style="background:${v.dot}"></span> ${v.label}
-    </div>
+    <span class="legend-item"><span class="legend-dot" style="background:${v.dot}"></span>${v.label}</span>
   `).join('');
 
   // Theme filter
   const themeList = document.getElementById('theme-filter-list');
-  themeList.innerHTML = state.themes.map(t => `
+  themeList.innerHTML = (state.themes.length ? '<span class="filter-label" style="margin-right:4px">Themes</span>' : '') + state.themes.map(t => `
     <span class="theme-filter-pill ${ui.themeFilter.includes(t)?'selected':''}">
       <button class="theme-pill-label" data-theme="${esc(t)}">${esc(t)}</button>
       <button class="theme-pill-del" data-delete-theme="${esc(t)}" title="Delete theme">×</button>
@@ -502,7 +500,7 @@ function renderSummaryBar() {
   const row = document.getElementById('stats-row');
   row.innerHTML = `
     <div class="stat-card">
-      <div class="stat-num" style="color:var(--indigo)">${state.people.length}</div>
+      <div class="stat-num">${state.people.length}</div>
       <div class="stat-label">Total people</div>
     </div>
     <div class="stat-card">
@@ -1078,7 +1076,7 @@ function niceTicks(max, n=4) {
   return ticks;
 }
 
-const TYPE_COLORS = { consulting: '#6366f1', client: '#0ea5e9', partner: '#10b981', community: '#f59e0b' };
+const TYPE_COLORS = { consulting: '#5b3fc4', client: '#2b7bb9', partner: '#2f855a', community: '#b7791f' };
 const TYPE_LABELS = { consulting: 'Colleagues', client: 'Client', partner: 'Partner', community: 'Community peers' };
 
 function personOrgType(personId) {
@@ -1191,9 +1189,9 @@ function renderStatsTab() {
     + '<div style="font-size:28px;font-weight:800;color:var(--gray-700)">'+totalConvs+'</div>'
     + '<div style="font-size:11px;color:var(--gray-400);font-weight:500;margin-top:2px">Total conversations</div>'
     + '<div style="display:flex;gap:10px;margin-top:8px">'
-    + '<span style="font-size:11px;color:#6d28d9;font-weight:600">'+oneOnOne+' 1:1</span>'
+    + '<span style="font-size:11px;color:var(--accent);font-weight:600">'+oneOnOne+' 1:1</span>'
     + '<span style="font-size:11px;color:var(--gray-400)">·</span>'
-    + '<span style="font-size:11px;color:#065f46;font-weight:600">'+group+' group</span>'
+    + '<span style="font-size:11px;color:var(--text-muted);font-weight:600">'+group+' group</span>'
     + '</div></div>'
     + '<div class="chart-card" style="padding:16px">'
     + '<div style="font-size:28px;font-weight:800;color:var(--gray-700)">'+uniquePeople+'</div>'
@@ -1207,9 +1205,9 @@ function renderStatsTab() {
         + '<div><div style="font-size:22px;font-weight:800;color:var(--gray-900)">'+typeTotals[t].people.size+'</div><div style="font-size:10px;color:var(--gray-400)">people</div></div>'
         + '</div>'
         + '<div style="display:flex;gap:8px">'
-        + '<span style="font-size:11px;color:#6d28d9;font-weight:600">'+typeTotals[t].oneOnOne+' 1:1</span>'
+        + '<span style="font-size:11px;color:var(--accent);font-weight:600">'+typeTotals[t].oneOnOne+' 1:1</span>'
         + '<span style="font-size:11px;color:var(--gray-400)">·</span>'
-        + '<span style="font-size:11px;color:#065f46;font-weight:600">'+typeTotals[t].group+' group</span>'
+        + '<span style="font-size:11px;color:var(--text-muted);font-weight:600">'+typeTotals[t].group+' group</span>'
         + '</div></div>'
       ).join('');
 
@@ -1273,9 +1271,9 @@ document.getElementById('btn-pseudonym').onclick = () => {
   ui.pseudonymize = !ui.pseudonymize;
   const btn = document.getElementById('btn-pseudonym');
   btn.textContent = ui.pseudonymize ? '👁 Show clients' : '👁 Hide clients';
-  btn.style.background = ui.pseudonymize ? '#fef9c3' : '';
-  btn.style.borderColor = ui.pseudonymize ? '#ca8a04' : '';
-  btn.style.color = ui.pseudonymize ? '#92400e' : '';
+  btn.style.background = ui.pseudonymize ? 'var(--warn-soft)' : '';
+  btn.style.borderColor = ui.pseudonymize ? 'var(--warn)' : '';
+  btn.style.color = ui.pseudonymize ? 'var(--warn)' : '';
   render();
 };
 document.getElementById('btn-add-org').onclick = () => showOrgModal(null);
@@ -1285,6 +1283,14 @@ document.getElementById('search').addEventListener('input', e => {
   ui.search = e.target.value;
   renderCards();
 });
+document.getElementById('org-filter').addEventListener('change', e => {
+  ui.orgFilter = e.target.value || null;
+  render();
+});
+document.getElementById('btn-edit-org').onclick = () => {
+  const org = state.organizations.find(o => o.id === ui.orgFilter);
+  if (org) showOrgModal(org);
+};
 document.getElementById('group-by').addEventListener('change', e => {
   ui.groupBy = e.target.value;
   renderCards();
